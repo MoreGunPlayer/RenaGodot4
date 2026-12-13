@@ -7,10 +7,10 @@
 
 [sub_resource type="StyleBoxEmpty" id=1]
 
-[sub_resource type="DynamicFontData" id=2]
+[sub_resource type="FontFile" id=2]
 font_path = "res://debug_tools/OpenSans-Regular.ttf"
 
-[sub_resource type="DynamicFont" id=3]
+[sub_resource type="FontFile" id=3]
 font_data = SubResource( 2 )
 
 [sub_resource type="Theme" id=4]
@@ -47,83 +47,83 @@ __meta__ = {
 }
 
 [node name="HBox" type="HBoxContainer" parent="VBox"]
-margin_right = 1024.0
-margin_bottom = 20.0
+offset_right = 1024.0
+offset_bottom = 20.0
 
 [node name="File" type="MenuButton" parent="VBox/HBox"]
-margin_right = 35.0
-margin_bottom = 20.0
+offset_right = 35.0
+offset_bottom = 20.0
 text = "File"
 
 [node name="Edit" type="MenuButton" parent="VBox/HBox"]
-margin_left = 39.0
-margin_right = 75.0
-margin_bottom = 20.0
+offset_left = 39.0
+offset_right = 75.0
+offset_bottom = 20.0
 text = "Edit"
 
 [node name="Help" type="MenuButton" parent="VBox/HBox"]
-margin_left = 79.0
-margin_right = 121.0
-margin_bottom = 20.0
+offset_left = 79.0
+offset_right = 121.0
+offset_bottom = 20.0
 text = "Help"
 
 [node name="HSeparator2" type="HSeparator" parent="VBox"]
-margin_top = 24.0
-margin_right = 1024.0
-margin_bottom = 28.0
+offset_top = 24.0
+offset_right = 1024.0
+offset_bottom = 28.0
 theme = ExtResource( 3 )
 
 [node name="HBox2" type="HBoxContainer" parent="VBox"]
-margin_top = 32.0
-margin_right = 1024.0
-margin_bottom = 580.0
+offset_top = 32.0
+offset_right = 1024.0
+offset_bottom = 580.0
 size_flags_vertical = 3
 
 [node name="VSeparator2" type="VSeparator" parent="VBox/HBox2"]
-margin_right = 16.0
-margin_bottom = 548.0
-rect_min_size = Vector2( 16, 0 )
-custom_styles/separator = SubResource( 1 )
+offset_right = 16.0
+offset_bottom = 548.0
+custom_minimum_size = Vector2( 16, 0 )
+theme_override_styles/separator = SubResource( 1 )
 
 [node name="HBox" type="VSplitContainer" parent="VBox/HBox2"]
-margin_left = 20.0
-margin_right = 1004.0
-margin_bottom = 548.0
+offset_left = 20.0
+offset_right = 1004.0
+offset_bottom = 548.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="HBox" type="HSplitContainer" parent="VBox/HBox2/HBox"]
-margin_right = 984.0
-margin_bottom = 320.0
+offset_right = 984.0
+offset_bottom = 320.0
 size_flags_vertical = 3
 
 [node name="VBox" type="VBoxContainer" parent="VBox/HBox2/HBox/HBox"]
-margin_right = 322.0
-margin_bottom = 320.0
+offset_right = 322.0
+offset_bottom = 320.0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.5
 
 [node name="Label" type="Label" parent="VBox/HBox2/HBox/HBox/VBox"]
-margin_right = 322.0
-margin_bottom = 14.0
+offset_right = 322.0
+offset_bottom = 14.0
 text = "AST View"
 
 [node name="Tree" type="Tree" parent="VBox/HBox2/HBox/HBox/VBox"]
-margin_top = 18.0
-margin_right = 322.0
-margin_bottom = 320.0
+offset_top = 18.0
+offset_right = 322.0
+offset_bottom = 320.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 theme = ExtResource( 3 )
 
 [node name="TextEdit" type="TextEdit" parent="VBox/HBox2/HBox/HBox"]
-margin_left = 334.0
-margin_right = 984.0
-margin_bottom = 320.0
+offset_left = 334.0
+offset_right = 984.0
+offset_bottom = 320.0
 size_flags_horizontal = 3
 theme = ExtResource( 3 )
-custom_fonts/font = SubResource( 3 )
+theme_override_fonts/font = SubResource( 3 )
 text = "define c = \"The Chef\"
 define money = 5
 
@@ -142,7 +142,7 @@ label start:
 			return
 	jump start"
 highlight_current_line = true
-syntax_highlighting = true
+syntax_highlighter = true
 show_line_numbers = true
 draw_spaces = true
 highlight_all_occurrences = true
@@ -150,15 +150,15 @@ caret_blink = true
 script = ExtResource( 2 )
 
 [node name="HBox2" type="HBoxContainer" parent="VBox/HBox2/HBox"]
-margin_top = 332.0
-margin_right = 984.0
-margin_bottom = 548.0
+offset_top = 332.0
+offset_right = 984.0
+offset_bottom = 548.0
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.68
 
 [node name="VBox" type="VBoxContainer" parent="VBox/HBox2/HBox/HBox2"]
-margin_right = 101.0
-margin_bottom = 216.0
+offset_right = 101.0
+offset_bottom = 216.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.1
@@ -166,177 +166,177 @@ theme = SubResource( 4 )
 alignment = 1
 
 [node name="Tokenize" type="Button" parent="VBox/HBox2/HBox/HBox2/VBox"]
-margin_left = 15.0
-margin_right = 86.0
-margin_bottom = 24.0
+offset_left = 15.0
+offset_right = 86.0
+offset_bottom = 24.0
 size_flags_horizontal = 4
 theme = ExtResource( 3 )
 text = "Tokenize"
 
 [node name="BuildAST" type="Button" parent="VBox/HBox2/HBox/HBox2/VBox"]
-margin_left = 13.0
-margin_top = 28.0
-margin_right = 87.0
-margin_bottom = 52.0
+offset_left = 13.0
+offset_top = 28.0
+offset_right = 87.0
+offset_bottom = 52.0
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme = ExtResource( 3 )
 text = "Build AST"
 
 [node name="Execute" type="Button" parent="VBox/HBox2/HBox/HBox2/VBox"]
-margin_left = 5.0
-margin_top = 56.0
-margin_right = 96.0
-margin_bottom = 80.0
+offset_left = 5.0
+offset_top = 56.0
+offset_right = 96.0
+offset_bottom = 80.0
 size_flags_horizontal = 4
 theme = ExtResource( 3 )
 text = "Execute AST"
 
 [node name="VSeparator" type="HSeparator" parent="VBox/HBox2/HBox/HBox2/VBox"]
-margin_top = 84.0
-margin_right = 101.0
-margin_bottom = 106.0
+offset_top = 84.0
+offset_right = 101.0
+offset_bottom = 106.0
 size_flags_vertical = 3
-custom_styles/separator = SubResource( 5 )
+theme_override_styles/separator = SubResource( 5 )
 
 [node name="Compile" type="Button" parent="VBox/HBox2/HBox/HBox2/VBox"]
-margin_left = 17.0
-margin_top = 110.0
-margin_right = 84.0
-margin_bottom = 134.0
+offset_left = 17.0
+offset_top = 110.0
+offset_right = 84.0
+offset_bottom = 134.0
 size_flags_horizontal = 4
 theme = ExtResource( 3 )
 text = "Compile"
 
 [node name="Run Bytecode" type="Button" parent="VBox/HBox2/HBox/HBox2/VBox"]
-margin_top = 138.0
-margin_right = 101.0
-margin_bottom = 162.0
+offset_top = 138.0
+offset_right = 101.0
+offset_bottom = 162.0
 size_flags_horizontal = 4
 theme = ExtResource( 3 )
 text = "Run bytecode"
 
 [node name="HSeparator" type="HSeparator" parent="VBox/HBox2/HBox/HBox2/VBox"]
-margin_top = 166.0
-margin_right = 101.0
-margin_bottom = 188.0
+offset_top = 166.0
+offset_right = 101.0
+offset_bottom = 188.0
 size_flags_vertical = 3
-custom_styles/separator = SubResource( 6 )
+theme_override_styles/separator = SubResource( 6 )
 
 [node name="Proceed" type="Button" parent="VBox/HBox2/HBox/HBox2/VBox"]
-margin_left = 17.0
-margin_top = 192.0
-margin_right = 83.0
-margin_bottom = 216.0
+offset_left = 17.0
+offset_top = 192.0
+offset_right = 83.0
+offset_bottom = 216.0
 size_flags_horizontal = 4
 theme = ExtResource( 3 )
 text = "Proceed"
 
 [node name="VBox2" type="VBoxContainer" parent="VBox/HBox2/HBox/HBox2"]
-margin_left = 105.0
-margin_right = 688.0
-margin_bottom = 216.0
+offset_left = 105.0
+offset_right = 688.0
+offset_bottom = 216.0
 size_flags_horizontal = 3
 
 [node name="HBox" type="HBoxContainer" parent="VBox/HBox2/HBox/HBox2/VBox2"]
-margin_right = 583.0
-margin_bottom = 24.0
+offset_right = 583.0
+offset_bottom = 24.0
 size_flags_stretch_ratio = 0.0
 alignment = 2
 
 [node name="Label" type="Label" parent="VBox/HBox2/HBox/HBox2/VBox2/HBox"]
-margin_top = 5.0
-margin_right = 45.0
-margin_bottom = 19.0
+offset_top = 5.0
+offset_right = 45.0
+offset_bottom = 19.0
 text = "Output"
 
 [node name="VSeparator" type="VSeparator" parent="VBox/HBox2/HBox/HBox2/VBox2/HBox"]
-margin_left = 49.0
-margin_right = 251.0
-margin_bottom = 24.0
+offset_left = 49.0
+offset_right = 251.0
+offset_bottom = 24.0
 size_flags_horizontal = 3
-custom_styles/separator = SubResource( 7 )
+theme_override_styles/separator = SubResource( 7 )
 
 [node name="CChar" type="CheckBox" parent="VBox/HBox2/HBox/HBox2/VBox2/HBox"]
-margin_left = 255.0
-margin_right = 393.0
-margin_bottom = 24.0
+offset_left = 255.0
+offset_right = 393.0
+offset_bottom = 24.0
 text = "Current character"
 
 [node name="CToken" type="CheckBox" parent="VBox/HBox2/HBox/HBox2/VBox2/HBox"]
-margin_left = 397.0
-margin_right = 514.0
-margin_bottom = 24.0
+offset_left = 397.0
+offset_right = 514.0
+offset_bottom = 24.0
 pressed = true
 text = "Current Token"
 
 [node name="Errors" type="CheckBox" parent="VBox/HBox2/HBox/HBox2/VBox2/HBox"]
-margin_left = 518.0
-margin_right = 583.0
-margin_bottom = 24.0
+offset_left = 518.0
+offset_right = 583.0
+offset_bottom = 24.0
 pressed = true
 text = "Errors"
 
 [node name="LOG" type="TextEdit" parent="VBox/HBox2/HBox/HBox2/VBox2"]
-margin_top = 28.0
-margin_right = 583.0
-margin_bottom = 180.0
+offset_top = 28.0
+offset_right = 583.0
+offset_bottom = 180.0
 size_flags_vertical = 3
 theme = ExtResource( 3 )
 readonly = true
-syntax_highlighting = true
+syntax_highlighter = true
 show_line_numbers = true
 draw_tabs = true
 draw_spaces = true
 
 [node name="OptionsBox" type="HBoxContainer" parent="VBox/HBox2/HBox/HBox2/VBox2"]
-margin_top = 184.0
-margin_right = 583.0
-margin_bottom = 216.0
-rect_min_size = Vector2( 0, 32 )
+offset_top = 184.0
+offset_right = 583.0
+offset_bottom = 216.0
+custom_minimum_size = Vector2( 0, 32 )
 
 [node name="VBox3" type="VBoxContainer" parent="VBox/HBox2/HBox/HBox2"]
-margin_left = 692.0
-margin_right = 984.0
-margin_bottom = 216.0
+offset_left = 692.0
+offset_right = 984.0
+offset_bottom = 216.0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.5
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBox/HBox2/HBox/HBox2/VBox3"]
-margin_right = 292.0
-margin_bottom = 25.0
-rect_min_size = Vector2( 0, 25 )
+offset_right = 292.0
+offset_bottom = 25.0
+custom_minimum_size = Vector2( 0, 25 )
 alignment = 1
 
 [node name="IState" type="Label" parent="VBox/HBox2/HBox/HBox2/VBox3/HBoxContainer"]
-margin_left = 93.0
-margin_top = 5.0
-margin_right = 199.0
-margin_bottom = 19.0
+offset_left = 93.0
+offset_top = 5.0
+offset_right = 199.0
+offset_bottom = 19.0
 text = "Interpreter State"
 valign = 1
 
 [node name="StateTree" type="Tree" parent="VBox/HBox2/HBox/HBox2/VBox3"]
-margin_top = 29.0
-margin_right = 292.0
-margin_bottom = 216.0
+offset_top = 29.0
+offset_right = 292.0
+offset_bottom = 216.0
 size_flags_vertical = 3
 theme = ExtResource( 3 )
 
 [node name="VSeparator" type="VSeparator" parent="VBox/HBox2"]
-margin_left = 1008.0
-margin_right = 1024.0
-margin_bottom = 548.0
-rect_min_size = Vector2( 16, 0 )
-custom_styles/separator = SubResource( 1 )
+offset_left = 1008.0
+offset_right = 1024.0
+offset_bottom = 548.0
+custom_minimum_size = Vector2( 16, 0 )
+theme_override_styles/separator = SubResource( 1 )
 
 [node name="HSeparator3" type="HSeparator" parent="VBox"]
-margin_top = 584.0
-margin_right = 1024.0
-margin_bottom = 600.0
-rect_min_size = Vector2( 0, 16 )
+offset_top = 584.0
+offset_right = 1024.0
+offset_bottom = 600.0
+custom_minimum_size = Vector2( 0, 16 )
 theme = ExtResource( 3 )
-custom_styles/separator = SubResource( 8 )
+theme_override_styles/separator = SubResource( 8 )
 
 [node name="RenaVM" type="Node" parent="."]
 script = ExtResource( 4 )

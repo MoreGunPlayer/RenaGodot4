@@ -1,4 +1,4 @@
-tool
+@tool
 extends TextEdit
 
 const COLORS = [
@@ -34,7 +34,7 @@ var is_dirty: bool = false
 
 func _ready():
     setup_highlighting()
-    connect("text_changed", self, "_on_text_changed")
+    connect("text_changed", Callable(self, "_on_text_changed"))
     
 
 func _on_text_changed():

@@ -1,12 +1,12 @@
-tool
+@tool
 extends Control
 
 signal action_verdict(is_allowed)
 
-onready var tabs: TabContainer = get_node("VBox/HSplitContainer/TabContainer")
-onready var label_list = get_node("VBox/HSplitContainer/ListsContainer/VBox/LabelsList")
-onready var confirm_dialog = get_node("Confirmation")
-onready var file_dialog = get_node("FileDialog")
+@onready var tabs: TabContainer = get_node("VBox/HSplitContainer/TabContainer")
+@onready var label_list = get_node("VBox/HSplitContainer/ListsContainer/VBox/LabelsList")
+@onready var confirm_dialog = get_node("Confirmation")
+@onready var file_dialog = get_node("FileDialog")
 
 var file_popup: PopupMenu
 var edit_popup: PopupMenu
@@ -32,12 +32,12 @@ func get_current_editor() -> Node:
 
 
 func _ready():
-    confirm_dialog.get_ok().connect("pressed", self, '_on_action_confirmed')
-    confirm_dialog.get_cancel().connect("pressed", self, '_on_action_canceled')
-    confirm_dialog.get_close_button().connect("pressed", self, '_on_action_canceled')
+    confirm_dialog.get_ok_button().connect("pressed", Callable(self, '_on_action_confirmed'))
+    confirm_dialog.get_cancel_button().connect("pressed", Callable(self, '_on_action_canceled'))
+    confirm_dialog.get_close_button().connect("pressed", Callable(self, '_on_action_canceled'))
 
-    file_dialog.connect("file_selected", self, "_on_save_file")
-    file_dialog.connect("file_selected", self, "_on_open_file")
+    file_dialog.connect("file_selected", Callable(self, "_on_save_file"))
+    file_dialog.connect("file_selected", Callable(self, "_on_open_file"))
 
     _setup_menus()
 
@@ -67,12 +67,12 @@ func _setup_menus() -> void:
     var file_menu_button = get_node("VBox/MenuContainer/FileButton")
     file_popup = file_menu_button.get_popup()
     _set_menu_layout(file_popup, file_menu_layout)
-    file_popup.connect("index_pressed", self, "_on_file_idx_pressed")
+    file_popup.connect("index_pressed", Callable(self, "_on_file_idx_pressed"))
     
     var edit_menu_button = get_node("VBox/MenuContainer/EditButton")
     edit_popup = edit_menu_button.get_popup()
     _set_menu_layout(edit_popup, edit_menu_layout)
-    edit_popup.connect("index_pressed", self, "_on_edit_idx_pressed")
+    edit_popup.connect("index_pressed", Callable(self, "_on_edit_idx_pressed"))
 
 
 func _on_edit_idx_pressed(idx: int):
@@ -111,7 +111,7 @@ func _on_file_idx_pressed(idx: int):
             if get_current_editor().is_dirty:
                 confirm_dialog.dialog_text = 'File was not saved! Are you sure you want to close it?'
                 confirm_dialog.popup_centered()
-                var accept = yield(self, 'action_verdict')
+                var accept = await self.action_verdict
                 if not accept:
                     return
             tabs.get_child(tabs.current_tab).queue_free()
@@ -128,12 +128,12 @@ func _save(filename):
 func _save_as():
     file_dialog.clear_filters()
     file_dialog.add_filter("*.rena ; Rena script files")
-    file_dialog.mode = file_dialog.MODE_SAVE_FILE
+    file_dialog.mode = file_dialog.FILE_MODE_SAVE_FILE
     file_dialog.popup_centered()
 
 
 func _on_save_file(filename):
-    if file_dialog.mode == file_dialog.MODE_SAVE_FILE:
+    if file_dialog.mode == file_dialog.FILE_MODE_SAVE_FILE:
         _save(filename)
         get_current_editor().current_save_path = filename
         tabs.set_tab_title(tabs.current_tab, filename.get_file())
@@ -142,27 +142,27 @@ func _on_save_file(filename):
 func _open_file():
     file_dialog.clear_filters()
     file_dialog.add_filter("*.rena ; Rena script files")
-    file_dialog.mode = file_dialog.MODE_OPEN_FILE
+    file_dialog.mode = file_dialog.FILE_MODE_OPEN_FILE
     file_dialog.popup_centered()
 
 func create_new_editor(title):
     var new_editor: TextEdit = load('res://addons/Rena/UI/ScriptEditor.gd').new()
     
-    new_editor.syntax_highlighting = true
+    new_editor.syntax_highlighter = true
     new_editor.highlight_all_occurrences = true
     new_editor.highlight_current_line = true
     new_editor.show_line_numbers = true
     new_editor.draw_tabs = true
     new_editor.minimap_draw = true
 
-    new_editor.connect('text_changed', self, '_on_TextEdit_text_changed')
+    new_editor.connect('text_changed', Callable(self, '_on_TextEdit_text_changed'))
     
     tabs.add_child(new_editor)
     tabs.current_tab += 1
     tabs.set_tab_title(tabs.current_tab, title)
 
 func _on_open_file(filename: String):
-    if file_dialog.mode == file_dialog.MODE_OPEN_FILE:
+    if file_dialog.mode == file_dialog.FILE_MODE_OPEN_FILE:
         var file = File.new()
         file.open(filename, File.READ)
 
@@ -221,8 +221,8 @@ func _on_LabelsList_item_selected(index):
                     column = current_pos
             break
 
-    get_current_editor().cursor_set_line(line_no)
-    get_current_editor().cursor_set_column(column)
+    get_current_editor().set_caret_line(line_no)
+    get_current_editor().set_caret_column(column)
 
 
 func _on_TabContainer_tab_changed(tab):

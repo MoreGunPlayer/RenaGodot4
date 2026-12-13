@@ -16,17 +16,17 @@ func visit(interp):
     if ccount == 1:
         what = get_child(0).visit(interp)
         interp.say_statement(who, what)
-        yield(interp, 'proceed')
+        await interp.proceed
     
     else:
         who = get_child(0).visit(interp)
         for i in range(1, ccount):
             what = get_child(i).visit(interp)
             interp.say_statement(who, what)
-            yield(interp, 'proceed')
+            await interp.proceed
 
 
-func compiled(compiler, offset: int) -> PoolByteArray:
+func compiled(compiler, offset: int) -> PackedByteArray:
     var bytes_io = StreamPeerBuffer.new()
     
     # Put say data

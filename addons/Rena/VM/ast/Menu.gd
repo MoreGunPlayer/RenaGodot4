@@ -16,7 +16,7 @@ func _to_string():
         return 'Menu(\"%s\", %s)' % [self.prompt, get_child_count()]
 
 
-func compiled(compiler, offset: int) -> PoolByteArray:
+func compiled(compiler, offset: int) -> PackedByteArray:
 
     var local_offset = 0
     var bytes_io = StreamPeerBuffer.new()

@@ -6,17 +6,17 @@ var token = null
 
 
 func is_constant() -> bool:
-    return false
+	return false
 
 
 func _to_string():
-    return 'ASTNode<%s>' % [get_child_count()]
+	return 'ASTNode<%s>' % [get_child_count()]
 
 
 func visit(interp):
-    assert(false, 'Visit func is not defined for this node type.')
+	assert(false, 'Visit func is not defined for this node type.')
 
 
-func compiled(compiler, offset: int) -> PoolByteArray:
-    assert(false, 'Compile not implemented for this node')
-    return PoolByteArray()
+func compiled(compiler, offset: int) -> PackedByteArray:
+	assert(false, 'Compile not implemented for this node')
+	return PackedByteArray()

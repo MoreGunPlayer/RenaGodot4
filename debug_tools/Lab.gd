@@ -1,15 +1,15 @@
 extends Control
 
 
-onready var tree: Tree = get_node("VBox/HBox2/HBox/HBox/VBox/Tree")
-onready var text_edit: TextEdit = get_node("VBox/HBox2/HBox/HBox/TextEdit")
-onready var log_container: TextEdit = get_node("VBox/HBox2/HBox/HBox2/VBox2/LOG")
-onready var state_tree: Tree = get_node("VBox/HBox2/HBox/HBox2/VBox3/StateTree")
+@onready var tree: Tree = get_node("VBox/HBox2/HBox/HBox/VBox/Tree")
+@onready var text_edit: TextEdit = get_node("VBox/HBox2/HBox/HBox/TextEdit")
+@onready var log_container: TextEdit = get_node("VBox/HBox2/HBox/HBox2/VBox2/LOG")
+@onready var state_tree: Tree = get_node("VBox/HBox2/HBox/HBox2/VBox3/StateTree")
 
-onready var cchar: CheckBox = get_node("VBox/HBox2/HBox/HBox2/VBox2/HBox/CChar")
-onready var ctoken: CheckBox = get_node("VBox/HBox2/HBox/HBox2/VBox2/HBox/CToken")
-onready var errors: CheckBox = get_node("VBox/HBox2/HBox/HBox2/VBox2/HBox/Errors")
-onready var option_box: HBoxContainer = get_node("VBox/HBox2/HBox/HBox2/VBox2/OptionsBox")
+@onready var cchar: CheckBox = get_node("VBox/HBox2/HBox/HBox2/VBox2/HBox/CChar")
+@onready var ctoken: CheckBox = get_node("VBox/HBox2/HBox/HBox2/VBox2/HBox/CToken")
+@onready var errors: CheckBox = get_node("VBox/HBox2/HBox/HBox2/VBox2/HBox/Errors")
+@onready var option_box: HBoxContainer = get_node("VBox/HBox2/HBox/HBox2/VBox2/OptionsBox")
 
 var interp = null
 
@@ -43,11 +43,11 @@ func _on_Tokenize_pressed():
 
     var err = 0
     if ctoken.pressed:
-        err |= lexer.connect("new_token", self, '_on_token_parsed')
+        err |= lexer.connect("new_token", Callable(self, '_on_token_parsed'))
     if errors.pressed:
-        err |= lexer.connect("exception", self, '_on_error')
+        err |= lexer.connect("exception", Callable(self, '_on_error'))
     if cchar.pressed:
-        err |= lexer.connect("advanced", self, "_on_token_parsed")
+        err |= lexer.connect("advanced", Callable(self, "_on_token_parsed"))
     
     assert(not err, 'Could not connect all signals of lexer')
 
@@ -83,11 +83,11 @@ func _on_BuildAST_pressed():
     var lexer = RenLexer.new(text_edit.text)
     
     if ctoken.pressed:
-        lexer.connect("new_token", self, '_on_token_parsed')
+        lexer.connect("new_token", Callable(self, '_on_token_parsed'))
     if errors.pressed:
-        lexer.connect("exception", self, '_on_error')
+        lexer.connect("exception", Callable(self, '_on_error'))
     if cchar.pressed:
-        lexer.connect("advanced", self, "_on_token_parsed")
+        lexer.connect("advanced", Callable(self, "_on_token_parsed"))
     
     var parser = RenParser.new(lexer)
     cls()
@@ -111,17 +111,17 @@ func _on_Execute_pressed():
     var parser = RenParser.new(lexer)
     interp = RenInterp.new(parser)
 
-    interp.connect('say', self, '_on_say_statement')
-    interp.connect('state_changed', self, 'state_update')
+    interp.connect('say', Callable(self, '_on_say_statement'))
+    interp.connect('state_changed', Callable(self, 'state_update'))
     
-    parser.connect("ast_built", self, 'build_ast')
+    parser.connect("ast_built", Callable(self, 'build_ast'))
     
     if ctoken.pressed:
-        lexer.connect("new_token", self, '_on_token_parsed')
+        lexer.connect("new_token", Callable(self, '_on_token_parsed'))
     if errors.pressed:
-        lexer.connect("exception", self, '_on_error')
+        lexer.connect("exception", Callable(self, '_on_error'))
     if cchar.pressed:
-        lexer.connect("advanced", self, "_on_token_parsed")
+        lexer.connect("advanced", Callable(self, "_on_token_parsed"))
     
     interp.execute()
     
@@ -159,7 +159,7 @@ func _on_Proceed_pressed():
 func _on_Compile_pressed():
     var lexer = RenLexer.new(self.text_edit.text)
     var parser = RenParser.new(lexer)
-    parser.connect("ast_built", self, 'build_ast')
+    parser.connect("ast_built", Callable(self, 'build_ast'))
     var compiler = RenCompiler.new()
     compiler.compile_into_file(parser.script().value, 'res://testcompile.rc')
 
@@ -174,7 +174,7 @@ func _on_menu(prompt: String, ops: Array):
     printf("Menu \"%s\": %s" % [prompt, ops])
     for o in ops:
         var button = (load("res://debug_tools/Option_button.gd") as GDScript).new()
-        button.connect("option_chosen", self, "_on_option_chosen")
+        button.connect("option_chosen", Callable(self, "_on_option_chosen"))
         button.text = o
         option_box.add_child(button)
 
@@ -182,16 +182,16 @@ func _on_menu(prompt: String, ops: Array):
 func _on_Run_Bytecode_pressed():
     var lexer = RenLexer.new(text_edit.text)
     var parser = RenParser.new(lexer)
-    parser.connect("ast_built", self, 'build_ast')
+    parser.connect("ast_built", Callable(self, 'build_ast'))
     var ast = parser.script().value
     var compiler = RenCompiler.new()
     var bytecode = compiler.compile(ast)
     
     var bci = RenBCI.new()
     interp = bci
-    bci.connect("menu", self, "_on_menu")
-    bci.connect("say", self, "_on_bci_say")
-    bci.connect('state_changed', self, '_bci_state_update')
+    bci.connect("menu", Callable(self, "_on_menu"))
+    bci.connect("say", Callable(self, "_on_bci_say"))
+    bci.connect('state_changed', Callable(self, '_bci_state_update'))
     bci.intepret(bytecode)
 
 

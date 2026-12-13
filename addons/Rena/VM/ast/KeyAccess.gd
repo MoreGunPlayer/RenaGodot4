@@ -19,7 +19,7 @@ func visit(interp):
     return obj[key]
 
 
-func compiled(compiler, offset: int) -> PoolByteArray:
+func compiled(compiler, offset: int) -> PackedByteArray:
     var bytes_io = StreamPeerBuffer.new()
 
     bytes_io.put_data(get_child(0).compiled(compiler, offset))

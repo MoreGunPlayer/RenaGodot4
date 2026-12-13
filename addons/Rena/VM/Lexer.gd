@@ -40,7 +40,7 @@ var exit_token = RenToken.new(RenToken.BLOCK_END)
 
 func _init(text: String):
     self.text = cleanup(text).value
-    if not self.text.empty():
+    if not self.text.is_empty():
         self.current_char = self.text[0]
 
 
@@ -197,7 +197,7 @@ func number() -> RenResult:
     var result: String = ''
     var is_float: bool = false
     while true:
-        if self.current_char.is_valid_integer():
+        if self.current_char.is_valid_int():
             result += self.current_char
             advance()
         elif self.current_char == '_':
@@ -340,10 +340,10 @@ func get_next_token() -> RenResult:
         self.started = true
         return RenOK.new(enter_token)
     
-    if not queued_exits.empty():
+    if not queued_exits.is_empty():
         return RenOK.new(queued_exits.pop_front())
     
-    while not self.current_char.empty():
+    while not self.current_char.is_empty():
         var c = self.current_char
         if not c in [indent_char, '\n']:
             if peek(-1) == '\n':
@@ -399,7 +399,7 @@ func get_next_token() -> RenResult:
                 else:
                     return error(RenERR.TOKEN_UNEXPECTED, 'Lexer got unexpected character: "%s"' % [c])
     
-    while not self.indent_stack.empty():
+    while not self.indent_stack.is_empty():
         self.indent_stack.pop_back()
         return RenOK.new(exit_token)
     

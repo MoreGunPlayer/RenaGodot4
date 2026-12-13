@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://examples/informator/ui/MenuOptionButton.gd" type="Script" id=1]
-[ext_resource path="res://examples/informator/resources/fonts/Comfortaa-Regular.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://examples/informator/resources/fonts/Comfortaa-Regular.ttf" type="FontFile" id=2]
 [ext_resource path="res://examples/informator/ui/FlatButtonNormal.tres" type="StyleBox" id=3]
 [ext_resource path="res://examples/informator/ui/FlatButtonHover.tres" type="StyleBox" id=4]
 
@@ -9,19 +9,19 @@
 
 [sub_resource type="StyleBoxEmpty" id=4]
 
-[sub_resource type="DynamicFont" id=5]
+[sub_resource type="FontFile" id=5]
 size = 22
 font_data = ExtResource( 2 )
 
 [node name="Button" type="Button"]
-margin_right = 261.0
-margin_bottom = 63.0
-custom_styles/hover = ExtResource( 4 )
-custom_styles/pressed = SubResource( 2 )
-custom_styles/focus = ExtResource( 4 )
-custom_styles/disabled = SubResource( 4 )
-custom_styles/normal = ExtResource( 3 )
-custom_fonts/font = SubResource( 5 )
+offset_right = 261.0
+offset_bottom = 63.0
+theme_override_styles/hover = ExtResource( 4 )
+theme_override_styles/pressed = SubResource( 2 )
+theme_override_styles/focus = ExtResource( 4 )
+theme_override_styles/disabled = SubResource( 4 )
+theme_override_styles/normal = ExtResource( 3 )
+theme_override_fonts/font = SubResource( 5 )
 text = "Dialog option Button"
 script = ExtResource( 1 )
 __meta__ = {

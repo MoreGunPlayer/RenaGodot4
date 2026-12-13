@@ -2,7 +2,7 @@ extends "Ref.gd"
 
 
 
-var value setget set_value, get_value
+var value : get = get_value, set = set_value
 
 
 func get_value():

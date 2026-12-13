@@ -92,7 +92,7 @@ func visit(interp):
             assert(false, 'Unknown token for Binary Operation: \"%s\"' % [self.token.token_type])
         
 
-func compiled(compiler, offset: int) -> PoolByteArray:
+func compiled(compiler, offset: int) -> PackedByteArray:
     var bytes_io = StreamPeerBuffer.new()
 
     if is_constant():

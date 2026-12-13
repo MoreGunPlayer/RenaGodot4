@@ -1,4 +1,4 @@
-tool
+@tool
 extends EditorPlugin
 
 
@@ -26,25 +26,25 @@ func _exit_tree() -> void:
 func _setup_ui() -> void:
     main_screen_instance = MainScreen.instance()
     var ed_interface = get_editor_interface()
-    var ed_viewport = ed_interface.get_editor_viewport()
+    var ed_viewport = ed_interface.get_editor_main_screen()
 
     ed_viewport.add_child(main_screen_instance)
 
-    make_visible(false)
+    _make_visible(false)
 
 
-func has_main_screen() -> bool:
+func _has_main_screen() -> bool:
     return true
 
 
-func make_visible(visible):
+func _make_visible(visible):
     if main_screen_instance:
         main_screen_instance.visible = visible
 
 
-func get_plugin_name():
+func _get_plugin_name():
     return 'Rena'
 
-func get_plugin_icon():
+func _get_plugin_icon():
     return load('res://addons/Rena/rena_icon.svg')
 

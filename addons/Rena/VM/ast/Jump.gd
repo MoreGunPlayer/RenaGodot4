@@ -12,7 +12,7 @@ func _to_string():
     return 'Jump to %s' % [self.dest]
 
 
-func compiled(compiler, offset: int) -> PoolByteArray:
+func compiled(compiler, offset: int) -> PackedByteArray:
     
     var bytes_io = StreamPeerBuffer.new()
     bytes_io.put_8(compiler.BCode.JUMP)
